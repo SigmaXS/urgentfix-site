@@ -1,0 +1,75 @@
+:root{--ease:cubic-bezier(.21,.82,.32,1)}
+:is(a,button):is(.bg-signal-orange,.bg-signal-green),[data-open-modal],#hero a[aria-label],.service-tab {
+  --glow:34 197 94; position:relative;isolation:isolate;
+  transition:translate .32s var(--ease),scale .2s,background-color .25s,box-shadow .35s,transform .3s;
+  -webkit-tap-highlight-color:transparent;
+}
+:is(a,button).bg-signal-orange{--glow:255 106 61}
+:is(a,button):is(.bg-signal-orange,.bg-signal-green){
+ box-shadow:inset 0 1px 0 #ffffff57,inset 0 -2px 2px #00000012,0 5px 15px rgb(var(--glow)/.22);
+ overflow:hidden;
+}
+#hero a[aria-label=WhatsApp]{--glow:37 211 102}
+#hero a[aria-label=Telegram]{--glow:35 163 229}
+#hero a[aria-label=Viber]{--glow:115 96 242}
+#hero a[aria-label]::before,#sticky-cta a[href^="tel:"]::before,.bg-signal-green.animate-pulse::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ animation:ring 7s infinite;animation-delay:1.5s;
+}
+#hero a[aria-label=Viber]::before{animation-delay:1.8s}
+#hero a[aria-label=Telegram]::before{animation-delay:2.1s}
+#sticky-cta a[href^="tel:"]{overflow:visible}
+#hero .animate-pulse{position:relative;--glow:34 197 94;animation:none}
+#hero .animate-pulse::before{animation-duration:4s}
+@keyframes ring{0%,35%,100%{box-shadow:0 0 0 0 rgb(var(--glow)/0)}8%{box-shadow:0 0 0 2px rgb(var(--glow)/.38)}34%{box-shadow:0 0 0 9px rgb(var(--glow)/0)}}
+#hero a.bg-signal-orange::after{
+ content:"";position:absolute;inset:-20% auto -20% 0;width:34%;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#fff4,transparent);
+ transform:translateX(-160%) skewX(-22deg);animation:glint 8s 1s infinite;
+}
+@keyframes glint{0%,74%{transform:translateX(-160%) skewX(-22deg)}96%,100%{transform:translateX(410%) skewX(-22deg)}}
+#hero img{animation:camera 19s ease-in-out alternate infinite;transform-origin:62% 38%}
+@keyframes camera{to{scale:1.045}}
+@keyframes rise{from{opacity:0;translate:0 14px}}
+#hero .in-view h1,#hero .in-view h1~*,#mobile-menu:not(.hidden),.service-panel:not(.hidden),[id$="-success"]:not(.hidden)>div:first-child{animation:rise .58s var(--ease) backwards}
+#hero .in-view h1~p{animation-delay:.08s}
+#hero .in-view .mt-9{animation-delay:.16s}
+#hero .in-view .mt-4{animation-delay:.24s}
+#hero .in-view .mt-10{animation-delay:.32s}
+#mobile-menu:not(.hidden){animation-duration:.28s}
+#sticky-cta{background:#ffffffed;backdrop-filter:blur(18px) saturate(140%);box-shadow:0 -6px 26px #0b1c3312;padding-bottom:max(.75rem,env(safe-area-inset-bottom))}
+:is(.group[data-animate],.service-panel>div,#reviews-grid>div){transition:opacity .55s,transform .55s var(--ease),translate .35s var(--ease),box-shadow .35s,border-color .35s}
+:is(.group[data-animate],.service-tab,#hero a,#sticky-cta a,[data-open-modal]) svg{transition:rotate .36s var(--ease),scale .36s var(--ease)}
+@media(hover:hover){
+ :is(.group[data-animate],.service-panel>div,#reviews-grid>div):hover{translate:0 -4px;box-shadow:0 14px 38px #0b1c3310,0 0 0 1px #14b8a63b}
+ :is(.group[data-animate],.service-tab,#hero a,#sticky-cta a,[data-open-modal]):hover svg{rotate:-7deg;scale:1.09}
+ :is(a,button):is(.bg-signal-orange,.bg-signal-green):hover,#hero a[aria-label]:hover,[data-open-modal]:hover{translate:0 -1px;box-shadow:inset 0 1px 0 #fff6,0 0 0 3px rgb(var(--glow)/.14),0 8px 22px rgb(var(--glow)/.32)}
+}
+:is(button,a):active:not(:disabled){scale:.97;transition-duration:.12s}
+form :is(input,textarea,select){transition:box-shadow .28s,border-color .28s,background-color .28s}
+form :is(input,textarea,select):focus{box-shadow:0 0 0 4px #14b8a61f;border-color:#14b8a6}
+form button[aria-busy=true] svg{display:none}
+form button[aria-busy=true]::before{content:"";width:18px;height:18px;border:2px solid #fff6;border-top-color:white;border-radius:50%;animation:spin .75s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+[id$="-success"]:not(.hidden) svg.text-signal-green :is(path,polyline){stroke-dasharray:60;animation:tick .85s .12s var(--ease) backwards}
+@keyframes tick{from{stroke-dashoffset:60}}
+#up{position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:39;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:white;color:#0f766e;box-shadow:0 4px 20px #0b1c3329;transition:opacity .3s,translate .3s,visibility .3s}
+#up[hidden],body:has(#cookie-banner.flex) #up{visibility:hidden;opacity:0;translate:0 10px}
+@media(min-width:1024px){#up{bottom:25px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ [data-animate]{opacity:1;transform:none}
+}
+.svcChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.svcChoices button{display:flex;text-align:left;align-items:center;gap:16px;padding:24px;border-radius:20px;border:1px solid #e2e8f0;box-shadow:0 5px 14px #0b1c3308;transition:background .32s,color .32s,box-shadow .32s,translate .32s}
+.svcChoices strong,.svcChoices small{display:block}
+.svcChoices strong{font-size:21px;letter-spacing:-.5px}
+.svcChoices small{font-size:14px;opacity:.82;margin-top:3px}
+.svcChoices svg:first-child{width:52px;height:52px;padding:12px;border-radius:16px;color:#0d9488;background:#14b8a61a;flex:none}
+.svcChoices .active svg:first-child{color:#5eead4}
+.svcChoices svg:last-child{width:20px;margin-left:auto;flex:none}
+.svcChoices button:hover{translate:0 -3px;box-shadow:0 10px 22px #0b1c3312;border-color:#14b8a6}
+.service-panel{scroll-margin-top:190px;outline:none}
+@media(max-width:1050px){.svcChoices button{padding:16px;gap:10px}.svcChoices svg:last-child{display:none}.svcChoices small{font-size:12px}}
+@media(max-width:760px){.svcChoices{gap:6px}.svcChoices button{flex-direction:column;padding:12px 0;border-radius:14px;gap:6px}.svcChoices small{display:none}.svcChoices strong{font-size:clamp(11px,3.6vw,16px)}.svcChoices svg:first-child{width:40px;height:40px;padding:8px}.service-panel{scroll-margin-top:178px}.service-panel video{max-height:43svh;object-fit:contain}.service-panel div:has(>video){width:auto;height:43svh;aspect-ratio:9/16}.service-panel>div{gap:24px}}

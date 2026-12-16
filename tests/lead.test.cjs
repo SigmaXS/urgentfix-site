@@ -104,5 +104,6 @@ test('form preserves inputs on failure, blocks duplicate submits and counts deli
   assert.equal(events[0][0], 'set');
   assert.equal(events[0][1], 'user_data');
   assert.equal(events[0][2].phone_number, '+37360000000');
+  assert.equal(events[1][2].send_to, 'AW-18463953925/2bq0CKuMwYEdEIWopuRE');
   assert.equal(events[1][2].transaction_id, 'urgentfix-42');
 });

@@ -112,7 +112,7 @@ function renderReviews(items) {
 
   applyReviewLang(document.documentElement.lang === 'ro' ? 'ro' : 'ru');
   initIcons();
-  document.querySelectorAll('#reviews-grid [data-animate]').forEach((el) => el.classList.add('in-view'));
+  document.querySelectorAll('#reviews-grid [data-animate]').forEach((el,i) => { el.style.transitionDelay = (i*85)+'ms'; observer.observe(el); });
 }
 
 function applyReviewLang(lang) {
@@ -201,7 +201,7 @@ function initSmoothAnchors() {
       e.preventDefault();
       const offset = (header ? header.offsetHeight : 0) + 8;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
+      window.scrollTo({ top, behavior: reduced.matches ? 'instant' : 'smooth' });
     });
   });
 }
@@ -232,19 +232,32 @@ function initServiceTabs() {
   const panels = document.querySelectorAll('.service-panel');
   if (!tabs.length) return;
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.serviceTab;
 
-      tabs.forEach((t) => t.classList.toggle('active', t === tab));
-      panels.forEach((p) => p.classList.toggle('hidden', p.dataset.servicePanel !== target));
+  const sel=document.querySelector('#fService');
+  const observe=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting})=>{
+    if(!isIntersecting)v.pause();
+    else if(!reduced.matches && !v.closest('.hidden'))v.play().catch(()=>{});
+  }),{threshold:.25});
+  panels.forEach(panel=>{
+    const v=panel.querySelector('video');
+    observe.observe(v);
+    panel.querySelector('a[href="#calculator"]').addEventListener('click',()=>{
+      sel.selectedIndex={boilers:0,plumbing:3,heating:5}[panel.dataset.servicePanel];
     });
+  });
+  tabs.forEach(tab=>tab.onclick=()=>{
+    const selected=document.getElementById(tab.getAttribute('aria-controls'));
+    tabs.forEach(t=>{t.classList.toggle('active',t===tab);t.setAttribute('aria-pressed',String(t===tab))});
+    panels.forEach(panel=>{
+      panel.classList.toggle('hidden',panel!==selected);
+      if(panel!==selected)panel.querySelector('video').pause();
+    });
+    selected.firstElementChild.classList.add('in-view');
+    selected.focus({preventScroll:true});
+    selected.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
   });
 }
 
-/* ---------------------------------------------------------
-   Модальное окно заказа звонка
---------------------------------------------------------- */
 function initModal() {
   const overlay = document.getElementById('call-modal-overlay');
   const box = document.getElementById('call-modal-box');
@@ -622,8 +635,20 @@ const I18N = {
     'why.card4title': 'Фиксированные цены',
     'why.card4text': 'Озвучиваем стоимость заранее — никаких скрытых доплат по факту.',
     'services.eyebrow': 'Наши услуги',
-    'services.title': 'Ремонт котлов и сантехника под ключ',
-    'services.subtitle': 'Главное направление — газовые котлы. Плюс все мелкие сантехнические работы по дому.',
+    'services.title': 'Чем вам помочь?',
+    'services.subtitle': 'Выберите услугу, чтобы узнать подробности и вызвать мастера.',
+    'services.tabHeating': 'Отопление',
+    'boilersHint': 'Ремонт и чистка',
+    'plumbingHint': 'Протечки и смесители',
+    'heatingHint': 'Радиаторы и термостаты',
+    'heatTitle': 'Батарея греет только с одной стороны?',
+    'heatSub': 'Проверим, почему в комнате холодно, и согласуем с вами ремонт.',
+    'h1': 'Диагностика системы отопления',
+    'h2': 'Удаление воздуха из радиаторов',
+    'h3': 'Устранение протечек в соединениях',
+    'h4': 'Замена вентилей и термостатов',
+    'h5': 'Подключение радиаторов',
+    'heatBtn': 'Вызвать мастера по отоплению',
     'services.tabBoilers': 'Котлы',
     'services.tabPlumbing': 'Сантехника',
     'services.boilersTitle': 'Решаем любые проблемы с газовым котлом',
@@ -714,8 +739,8 @@ const I18N = {
     'contacts.hoursText': 'Круглосуточно, без выходных',
     'contacts.mapTitle': 'г. Кишинёв, сектор Центр',
     'contacts.mapText': 'Выезжаем в любой район города и пригород',
-    'footerCta.title': 'Труба потекла прямо сейчас?',
-    'footerCta.text': 'Не ждите — звоните, мастер уже в пути через 30–45 минут.',
+    'footerCta.title': 'Вернём тепло и комфорт в ваш дом',
+    'footerCta.text': 'Позвоните и расскажите, что случилось. Подберём мастера и согласуем время визита.',
     'footer.copy': '© 2026 UrgentFix. Все права защищены.',
     'cookie.text': 'Мы используем файлы cookie для аналитики и корректной работы сайта.',
     'cookie.accept': 'Принять',
@@ -761,8 +786,20 @@ const I18N = {
     'why.card4title': 'Prețuri fixe',
     'why.card4text': 'Anunțăm costul în avans — fără taxe ascunse ulterior.',
     'services.eyebrow': 'Serviciile noastre',
-    'services.title': 'Reparația centralelor și instalații sanitare la cheie',
-    'services.subtitle': 'Direcția principală — centrale pe gaz. Plus toate lucrările sanitare mici din casă.',
+    'services.title': 'Cu ce vă putem ajuta?',
+    'services.subtitle': 'Alegeți un serviciu pentru detalii și programare.',
+    'services.tabHeating': 'Încălzire',
+    'boilersHint': 'Reparații și curățare',
+    'plumbingHint': 'Scurgeri și baterii',
+    'heatingHint': 'Calorifere și termostate',
+    'heatTitle': 'Caloriferul se încălzește doar pe o parte?',
+    'heatSub': 'Verificăm de ce este frig în cameră și stabilim împreună ce trebuie reparat.',
+    'h1': 'Diagnosticarea sistemului de încălzire',
+    'h2': 'Aerisirea caloriferelor',
+    'h3': 'Remedierea scurgerilor la îmbinări',
+    'h4': 'Înlocuirea robinetelor și a termostatelor',
+    'h5': 'Racordarea caloriferelor',
+    'heatBtn': 'Solicitați un specialist în încălzire',
     'services.tabBoilers': 'Centrale',
     'services.tabPlumbing': 'Sanitare',
     'services.boilersTitle': 'Rezolvăm orice problemă cu centrala pe gaz',
@@ -853,8 +890,8 @@ const I18N = {
     'contacts.hoursText': 'Non-stop, fără zile libere',
     'contacts.mapTitle': 'Chișinău, sectorul Centru',
     'contacts.mapText': 'Ne deplasăm în orice sector al orașului și suburbii',
-    'footerCta.title': 'Vi s-a spart o țeavă chiar acum?',
-    'footerCta.text': 'Nu așteptați — sunați, meșterul ajunge în 30–45 minute.',
+    'footerCta.title': 'Readucem căldura și confortul în casa dumneavoastră',
+    'footerCta.text': 'Sunați-ne și spuneți-ne ce s-a întâmplat. Alegem specialistul potrivit și stabilim ora vizitei.',
     'footer.copy': '© 2026 UrgentFix. Toate drepturile rezervate.',
     'cookie.text': 'Folosim cookie-uri pentru analiză și buna funcționare a site-ului.',
     'cookie.accept': 'Accept',

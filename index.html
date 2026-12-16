@@ -55,66 +55,7 @@
 }
 </script>
 
-<!-- Tailwind CSS via CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    darkMode: 'class',
-    theme: {
-      extend: {
-        colors: {
-          navy: {
-            50: '#eef4fb',
-            100: '#d9e6f5',
-            200: '#b3cdeb',
-            300: '#84aede',
-            400: '#4d84c9',
-            500: '#2f66ab',
-            600: '#1f4d8a',
-            700: '#183c6c',
-            800: '#122c50',
-            900: '#0b1c33',
-            950: '#060f1c'
-          },
-          aqua: {
-            400: '#2dd4bf',
-            500: '#14b8a6',
-            600: '#0d9488'
-          },
-          signal: {
-            orange: '#ff6a3d',
-            'orange-dark': '#e8531f',
-            green: '#22c55e',
-            'green-dark': '#16a34a'
-          }
-        },
-        fontFamily: {
-          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
-        },
-        animation: {
-          'fade-up': 'fadeUp 0.7s ease-out forwards',
-          'pulse-ring': 'pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          'float': 'float 6s ease-in-out infinite'
-        },
-        keyframes: {
-          fadeUp: {
-            '0%': { opacity: '0', transform: 'translateY(24px)' },
-            '100%': { opacity: '1', transform: 'translateY(0)' }
-          },
-          pulseRing: {
-            '0%': { boxShadow: '0 0 0 0 rgba(255,106,61,0.45)' },
-            '70%': { boxShadow: '0 0 0 14px rgba(255,106,61,0)' },
-            '100%': { boxShadow: '0 0 0 0 rgba(255,106,61,0)' }
-          },
-          float: {
-            '0%, 100%': { transform: 'translateY(0)' },
-            '50%': { transform: 'translateY(-12px)' }
-          }
-        }
-      }
-    }
-  }
-</script>
+<link rel="stylesheet" href="/css/base.css">
 
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,6 +66,7 @@
 <script src="/js/lucide.min.js"></script>
 
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/motion.css">
 </head>
 <body class="bg-white text-slate-700 antialiased">
 
@@ -294,24 +236,12 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-10" data-animate>
       <span class="text-aqua-600 font-bold text-sm uppercase tracking-wider" data-i18n="services.eyebrow">Наши услуги</span>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight" data-i18n="services.title">Ремонт котлов и сантехника под ключ</h2>
-      <p class="mt-4 text-slate-500" data-i18n="services.subtitle">Главное направление — газовые котлы. Плюс все мелкие сантехнические работы по дому.</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight" data-i18n="services.title">Чем вам помочь?</h2>
+      <p class="mt-4 text-slate-500" data-i18n="services.subtitle">Выберите услугу, чтобы узнать подробности и вызвать мастера.</p>
     </div>
 
-    <!-- Service category tabs -->
-    <div class="flex flex-wrap justify-center gap-2 mb-10" data-animate>
-      <button class="service-tab active px-6 py-3 rounded-full text-sm font-bold border transition-colors inline-flex items-center gap-2" data-service-tab="boilers">
-        <i data-lucide="flame" class="w-4 h-4"></i>
-        <span data-i18n="services.tabBoilers">Котлы</span>
-      </button>
-      <button class="service-tab px-6 py-3 rounded-full text-sm font-bold border transition-colors inline-flex items-center gap-2" data-service-tab="plumbing">
-        <i data-lucide="wrench" class="w-4 h-4"></i>
-        <span data-i18n="services.tabPlumbing">Сантехника</span>
-      </button>
-    </div>
-
-    <!-- Панель: Котлы -->
-    <div class="service-panel" data-service-panel="boilers">
+<div class="svcChoices" data-animate><button type="button" class="service-tab active" data-service-tab="boilers" aria-pressed="true" aria-controls="svc-boilers"><i data-lucide="flame"></i><span><strong data-i18n="services.tabBoilers">Котлы</strong><small data-i18n="boilersHint">Ремонт и чистка</small></span><i data-lucide="arrow-down-right"></i></button><button type="button" class="service-tab " data-service-tab="plumbing" aria-pressed="false" aria-controls="svc-plumbing"><i data-lucide="droplets"></i><span><strong data-i18n="services.tabPlumbing">Сантехника</strong><small data-i18n="plumbingHint">Протечки и смесители</small></span><i data-lucide="arrow-down-right"></i></button><button type="button" class="service-tab " data-service-tab="heating" aria-pressed="false" aria-controls="svc-heating"><i data-lucide="heater"></i><span><strong data-i18n="services.tabHeating">Отопление</strong><small data-i18n="heatingHint">Радиаторы и термостаты</small></span><i data-lucide="arrow-down-right"></i></button></div>    <!-- Панель: Котлы -->
+    <div class="service-panel" id="svc-boilers" data-service-panel="boilers" tabindex="-1">
       <div class="grid lg:grid-cols-2 gap-10 items-center bg-white rounded-3xl p-6 sm:p-10 shadow-sm" data-animate>
         <div class="order-2 lg:order-1">
           <h3 class="font-bold text-navy-900 text-2xl mb-3" data-i18n="services.boilersTitle">Решаем любые проблемы с газовым котлом</h3>
@@ -333,7 +263,7 @@
         </div>
         <div class="order-1 lg:order-2 flex justify-center">
           <div class="w-full max-w-[280px] aspect-[9/16] rounded-3xl overflow-hidden bg-navy-950 shadow-xl ring-1 ring-white/10">
-            <video class="w-full h-full object-cover" autoplay muted loop playsinline poster="/img/boiler-repair-promo-poster.jpg">
+            <video class="w-full h-full object-cover" autoplay muted loop playsinline controls poster="/img/boiler-repair-promo-poster.jpg">
               <source src="/img/boiler-repair-promo.mp4" type="video/mp4">
             </video>
           </div>
@@ -342,7 +272,7 @@
     </div>
 
     <!-- Панель: Сантехника -->
-    <div class="service-panel hidden" data-service-panel="plumbing">
+    <div class="service-panel hidden" id="svc-plumbing" data-service-panel="plumbing" tabindex="-1">
       <div class="grid lg:grid-cols-2 gap-10 items-center bg-white rounded-3xl p-6 sm:p-10 shadow-sm" data-animate>
         <div class="order-2 lg:order-1">
           <h3 class="font-bold text-navy-900 text-2xl mb-3" data-i18n="services.plumbingTitle">Быстро решаем сантехнические задачи</h3>
@@ -362,53 +292,28 @@
           </a>
         </div>
         <div class="order-1 lg:order-2 flex justify-center">
-          <div class="w-full max-w-xs aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-navy-800 to-navy-950">
-            <svg viewBox="0 0 300 300" class="w-full h-full">
-              <defs>
-                <pattern id="svcDots2" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <circle cx="1.3" cy="1.3" r="1.3" fill="#ffffff" opacity="0.07"/>
-                </pattern>
-              </defs>
-              <rect width="300" height="300" fill="url(#svcDots2)"/>
-              <circle cx="150" cy="150" r="120" fill="#0d9488" opacity="0.08"/>
-
-              <!-- раковина / столешница -->
-              <rect x="40" y="215" width="220" height="16" rx="8" fill="#e7edf5"/>
-              <rect x="40" y="215" width="220" height="16" rx="8" fill="none" stroke="#0b1c33" stroke-opacity="0.08" stroke-width="1.5"/>
-
-              <!-- смеситель -->
-              <g transform="translate(150,0)">
-                <rect x="-11" y="108" width="22" height="96" rx="8" fill="#cbd5e1"/>
-                <path d="M0 108 C 0 78, 46 78, 46 118 L46 150" fill="none" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/>
-                <!-- ручка/вентиль, которую крутит ключ -->
-                <circle class="svcplumb-handle" cx="0" cy="98" r="13" fill="#0b1c33" stroke="#94a3b8" stroke-width="2"/>
-              </g>
-
-              <!-- капля (утечка, пока не устранена) -->
-              <g class="svcplumb-drip">
-                <path d="M0 -10c3.2 4.2 5.4 7.4 5.4 10.8a5.4 5.4 0 1 1-10.8 0c0-3.4 2.2-6.6 5.4-10.8z" fill="#38bdf8"/>
-              </g>
-
-              <!-- разводной ключ крутит вентиль -->
-              <g class="svcplumb-wrench">
-                <g transform="translate(-4,-24) rotate(140) scale(2.4)">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" fill="none" stroke="#f1f5f9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
-              </g>
-
-              <!-- искры/блеск обслуживания -->
-              <g class="svcplumb-shine" transform="translate(150,98)" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round">
-                <line x1="0" y1="-30" x2="0" y2="-22"/>
-                <line x1="21" y1="-21" x2="16" y2="-16"/>
-                <line x1="-21" y1="-21" x2="-16" y2="-16"/>
-              </g>
-
-              <!-- бейдж "устранено" -->
-              <g class="svcplumb-check" transform="translate(222,150)">
-                <circle r="20" fill="#22c55e"/>
-                <path d="M-8 0l6 6 11-11" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-            </svg>
+          <div class="w-full max-w-[280px] aspect-[9/16] rounded-3xl overflow-hidden bg-navy-950 shadow-xl ring-1 ring-white/10">
+            <video class="w-full h-full object-cover" preload="metadata" muted loop playsinline controls poster="/img/plumbing0.jpg">
+              <source src="/img/plumbing.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="service-panel hidden" id="svc-heating" data-service-panel="heating" tabindex="-1">
+      <div class="grid lg:grid-cols-2 gap-10 items-center bg-white rounded-3xl p-6 sm:p-10 shadow-sm" data-animate>
+        <div class="order-2 lg:order-1">
+<h3 class="font-bold text-navy-900 text-2xl mb-3"><span data-i18n="heatTitle">Батарея греет только с одной стороны?</span></h3><p class="text-slate-500 mb-6"><span data-i18n="heatSub">Проверим, почему в комнате холодно, и согласуем с вами ремонт.</span></p>          <ul class="grid sm:grid-cols-2 gap-3 text-sm text-slate-600">
+<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 mt-0.5 shrink-0"></i><span data-i18n="h1">Диагностика системы отопления</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 mt-0.5 shrink-0"></i><span data-i18n="h2">Удаление воздуха из радиаторов</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 mt-0.5 shrink-0"></i><span data-i18n="h3">Устранение протечек в соединениях</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 mt-0.5 shrink-0"></i><span data-i18n="h4">Замена вентилей и термостатов</span></li><li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-aqua-500 mt-0.5 shrink-0"></i><span data-i18n="h5">Подключение радиаторов</span></li>          </ul>
+          <a href="#calculator" class="mt-7 inline-flex items-center justify-center gap-2 bg-signal-orange hover:bg-signal-orange-dark text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+<span data-i18n="heatBtn">Вызвать мастера по отоплению</span>          </a>
+        </div>
+        <div class="order-1 lg:order-2 flex justify-center">
+          <div class="w-full max-w-[280px] aspect-[9/16] rounded-3xl overflow-hidden bg-navy-950 shadow-xl ring-1 ring-white/10">
+            <video class="w-full h-full object-cover" preload="metadata" muted loop playsinline controls poster="/img/heating0.jpg">
+              <source src="/img/heating.mp4" type="video/mp4">
+            </video>
           </div>
         </div>
       </div>
@@ -501,7 +406,7 @@
           <option data-i18n="calc.opt1">Аварийный выезд (протечка)</option>
           <option data-i18n="calc.opt3">Сантехнические работы</option>
           <option data-i18n="calc.opt4">Душевая кабина</option>
-          <option data-i18n="calc.opt5">Другое / не знаю</option>
+          <option data-i18n="services.tabHeating">Отопление</option><option data-i18n="calc.opt5">Другое / не знаю</option>
         </select>
       </div>
       <div class="sm:col-span-2">
@@ -670,8 +575,8 @@
 <!-- ======================= FOOTER CTA ======================= -->
 <section class="bg-navy-950 py-14 border-t border-white/5">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-animate>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3" data-i18n="footerCta.title">Труба потекла прямо сейчас?</h2>
-    <p class="text-slate-300 mb-7" data-i18n="footerCta.text">Не ждите — звоните, мастер уже в пути через 30–45 минут.</p>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3" data-i18n="footerCta.title">Вернём тепло и комфорт в ваш дом</h2>
+    <p class="text-slate-300 mb-7" data-i18n="footerCta.text">Позвоните и расскажите, что случилось. Подберём мастера и согласуем время визита.</p>
     <a href="tel:+37379247790" class="inline-flex items-center justify-center gap-2 bg-signal-orange hover:bg-signal-orange-dark text-white font-bold text-lg px-8 py-4 rounded-xl shadow-xl shadow-orange-500/20 transition-all hover:-translate-y-0.5">
       <i data-lucide="phone-call" class="w-5 h-5"></i>
       <span>+373 79 247 790</span>
@@ -760,5 +665,6 @@
 </div>
 
 <script src="/js/script.js"></script>
+<button id="up" hidden type="button" aria-label="Наверх"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button><script src="/js/motion.js"></script>
 </body>
 </html>
