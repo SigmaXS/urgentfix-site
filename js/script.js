@@ -337,7 +337,7 @@ function initStickyCta() {
 /* ---------------------------------------------------------
    Обработка форм (заявка + модалка)
 --------------------------------------------------------- */
-let WA_NUMBER = '37378293919';
+let WA_NUMBER = '37379247790';
 
 // A contact click is an intent to contact, not a confirmed call or message.
 function initContactConversions() {
@@ -725,7 +725,7 @@ const I18N = {
     'modal.text': 'Оставьте номер — перезвоним в течение 5 минут и вышлем мастера.',
     'modal.namePlaceholder': 'Ваше имя',
     'modal.submit': 'Заказать звонок',
-    'modal.orCall': 'или звоните напрямую: <a href="tel:+37378293919" class="font-bold text-navy-900">+373 78 293 919</a>',
+    'modal.orCall': 'или звоните напрямую: <a href="tel:+37379247790" class="font-bold text-navy-900">+373 79 247 790</a>',
     'modal.successTitle': 'Заявка отправлена!',
     'modal.successText': 'Мы получили вашу заявку на обратный звонок.'
   },
@@ -864,7 +864,7 @@ const I18N = {
     'modal.text': 'Lăsați numărul — vă sunăm în 5 minute și trimitem meșterul.',
     'modal.namePlaceholder': 'Numele dvs.',
     'modal.submit': 'Comandă apel',
-    'modal.orCall': 'sau sunați direct: <a href="tel:+37378293919" class="font-bold text-navy-900">+373 78 293 919</a>',
+    'modal.orCall': 'sau sunați direct: <a href="tel:+37379247790" class="font-bold text-navy-900">+373 79 247 790</a>',
     'modal.successTitle': 'Cererea a fost trimisă!',
     'modal.successText': 'Am primit cererea pentru un apel înapoi.'
   }

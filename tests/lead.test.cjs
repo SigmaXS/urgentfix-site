@@ -54,7 +54,7 @@ test('contact conversions count only contact link clicks, including nested icons
   vm.runInContext(source, context);
   context.initContactConversions();
   assert.equal(events.length, 0);
-  for (const href of ['tel:+37378293919', 'https://wa.me/37378293919', 'viber://chat?number=%2B37378293919', 'https://t.me/+37378293919']) {
+  for (const href of ['tel:+37379247790', 'https://wa.me/37379247790', 'viber://chat?number=%2B37379247790', 'https://t.me/+37379247790']) {
     onClick({ target: { closest: () => ({ getAttribute: () => href }) } });
   }
   assert.equal(events.length, 4);

@@ -31,8 +31,8 @@ collections:
         label: "Контакты и главный экран"
         name: "settings"
         fields:
-          - { label: "Телефон (как показывать на сайте)", name: "phone", widget: "string", hint: "Например: +373 78 293 919" }
-          - { label: "Телефон (только цифры, с кодом страны, без +)", name: "phoneDigits", widget: "string", hint: "Например: 37378293919 — используется в ссылках tel:/WhatsApp/Viber/Telegram" }
+          - { label: "Телефон (как показывать на сайте)", name: "phone", widget: "string", hint: "Например: +373 79 247 790" }
+          - { label: "Телефон (только цифры, с кодом страны, без +)", name: "phoneDigits", widget: "string", hint: "Например: 37379247790 — используется в ссылках tel:/WhatsApp/Viber/Telegram" }
           - { label: "Ссылка на отзыв в Google", name: "googleReviewUrl", widget: "string", hint: "Получить можно в Google Business Profile → «Запросить отзывы»" }
           - { label: "Бейдж на главном экране (RU)", name: "heroBadgeRu", widget: "string" }
           - { label: "Бейдж на главном экране (RO)", name: "heroBadgeRo", widget: "string" }
