@@ -59,10 +59,10 @@ function applySettings(settings) {
       a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + tel);
     });
     document.querySelectorAll('a[href^="viber://chat"]').forEach((a) => {
-      a.href = 'viber://chat?number=%2B' + tel;
+      a.href = a.href.replace(/number=%2B\d+/i, 'number=%2B' + tel);
     });
     document.querySelectorAll('a[href^="https://t.me/+"]').forEach((a) => {
-      a.href = 'https://t.me/+' + tel;
+      a.href = a.href.replace(/t\.me\/\+\d+/, 't.me/+' + tel);
     });
   }
 
