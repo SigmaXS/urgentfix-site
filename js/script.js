@@ -238,6 +238,11 @@ function initServiceTabs() {
   }),{threshold:.25});
   panels.forEach(panel=>{
     const v=panel.querySelector('video');
+    v.controls = false;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.loop = true;
+    v.playsInline = true;
     observe.observe(v);
     panel.querySelector('a[href="#calculator"]').addEventListener('click',()=>{
       sel.selectedIndex={boilers:0,plumbing:3,heating:5}[panel.dataset.servicePanel];

@@ -234,3 +234,7 @@ select:focus-visible {
   outline: 2px solid #14b8a6;
   outline-offset: 2px;
 }
+
+/* Decorative videos play inline without interactive player chrome. */
+video { pointer-events: none; user-select: none; -webkit-user-select: none; }
+video::-webkit-media-controls, video::-webkit-media-controls-enclosure { display: none !important; }
