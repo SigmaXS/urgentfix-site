@@ -230,9 +230,7 @@ function initPriceTabs() {
 function initServiceTabs() {
   const tabs = document.querySelectorAll('.service-tab');
   const panels = document.querySelectorAll('.service-panel');
-  if (!tabs.length) return;
-
-
+  if (!panels.length) return;
   const sel=document.querySelector('#fService');
   const observe=new IntersectionObserver(entries=>entries.forEach(({target:v,isIntersecting})=>{
     if(!isIntersecting)v.pause();
@@ -604,6 +602,10 @@ function initForms() {
 --------------------------------------------------------- */
 const I18N = {
   ru: {
+    'detail.boilers': 'Ремонт газовых котлов в Кишинёве',
+    'detail.plumbing': 'Сантехник в Кишинёве',
+    'detail.heating': 'Ремонт отопления в Кишинёве',
+
     'logo.tag': 'Мастер на все руки',
     'nav.services': 'Услуги',
     'nav.prices': 'Цены',
@@ -755,6 +757,10 @@ const I18N = {
     'modal.successText': 'Мы получили вашу заявку на обратный звонок.'
   },
   ro: {
+    'detail.boilers': 'Reparații centrale termice în Chișinău',
+    'detail.plumbing': 'Instalator în Chișinău',
+    'detail.heating': 'Reparații sisteme de încălzire în Chișinău',
+
     'logo.tag': 'Meșter bun la toate',
     'nav.services': 'Servicii',
     'nav.prices': 'Prețuri',
@@ -908,6 +914,7 @@ const I18N = {
 };
 
 function detectLang() {
+  if (document.documentElement.dataset.service) return document.documentElement.lang;
   // Приоритет 1 — язык явно задан в адресе (urgentfix.md/ru или /ro),
   // например для рекламных ссылок, нацеленных на конкретный язык
   const pathLang = window.location.pathname.replace(/\/+$/, '').split('/').pop();
@@ -938,6 +945,10 @@ function initLang() {
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.href) {
+        if (btn.dataset.lang !== document.documentElement.lang) location.assign(btn.dataset.href);
+        return;
+      }
       applyLang(btn.dataset.lang);
       try {
         localStorage.setItem('ms_lang', btn.dataset.lang);
@@ -951,6 +962,7 @@ function initLang() {
 function applyLang(lang) {
   const dict = I18N[lang] || I18N.ru;
   document.documentElement.lang = lang;
+  document.querySelectorAll('[data-detail]').forEach(link => link.href = link.dataset[lang]);
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
